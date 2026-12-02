@@ -1,0 +1,17 @@
+perfil,perfil_nombre,recinto_id,recinto,probabilidad_interes,afluencia_mes,prob_saturacion_mes
+0,Gastronomía y aventura,R0012,Tlalpujahua,0.602,sin_datos,
+0,Gastronomía y aventura,R0001,Volcán Paricutín y templo sepultado de San Juan Parangaricutiro,0.5,sin_datos,
+0,Gastronomía y aventura,R0011,Museo de la Estampa Ex Convento de Santa María Magdalena,0.468,baja,0.01
+0,Gastronomía y aventura,R0014,Templo de Tupátaro,0.403,baja,0.021
+1,Arquitectura e historia,R0012,Tlalpujahua,0.779,sin_datos,
+1,Arquitectura e historia,R0011,Museo de la Estampa Ex Convento de Santa María Magdalena,0.767,baja,0.01
+1,Arquitectura e historia,R0014,Templo de Tupátaro,0.724,baja,0.021
+1,Arquitectura e historia,R0002,Zona Arqueológica de Tzintzuntzan con museo de sitio,0.632,media,0.061
+1,Arquitectura e historia,R0015,Zona Arqueológica de Ihuatzio,0.632,baja,0.011
+1,Arquitectura e historia,R0001,Volcán Paricutín y templo sepultado de San Juan Parangaricutiro,0.583,sin_datos,
+1,Arquitectura e historia,R0008,Quiroga,0.493,sin_datos,
+1,Arquitectura e historia,R0007,Zona Arqueológica de Tingambato,0.414,media,0.043
+1,Arquitectura e historia,R0016,Zona Arqueológica de San Felipe los Alzati,0.414,media,0.096
+2,Naturaleza y gastronomía,R0001,Volcán Paricutín y templo sepultado de San Juan Parangaricutiro,0.528,sin_datos,
+2,Naturaleza y gastronomía,R0012,Tlalpujahua,0.491,sin_datos,
+2,Naturaleza y gastronomía,R0006,Lago de Zirahuén,0.4,sin_datos,

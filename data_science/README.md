@@ -56,6 +56,23 @@ Requiere descargar el DENUE de Michoacán a `datos/crudos/inegi/` (no está en g
    uv run python -m pipeline.denue.hoteles   # crudos/inegi/ -> procesados/hoteles.csv
    ```
 
+5. **Notebooks** (`notebooks/`), en orden, porque cada uno usa la salida del anterior:
+
+   | Notebook | Materia | Salida en `datos/procesados/` |
+   |---|---|---|
+   | `01_saturacion_montecarlo` | Modelos estocásticos: riesgo de saturación por recinto y mes con Monte Carlo | `afluencia_mensual.csv` |
+   | `02_segmentacion_visitantes` | Minería de datos y Mercadotecnia: perfiles de visitante con k-medias y sus destinos | `perfiles_visitante.csv`, `perfiles_destinos.csv` |
+   | `03_presupuesto_campana` | Investigación de Operaciones y Mercadotecnia: reparto del presupuesto con programación lineal (PuLP) | — |
+
+   El 02 necesita el modelo de interés en `ml/artifacts/` (paso 3). Para abrirlos: `uv run python -m jupyter lab`, o ejecutarlos sin abrirlos:
+
+   ```bash
+   cd notebooks
+   uv run python -m nbconvert --to notebook --execute --inplace 01_saturacion_montecarlo.ipynb
+   ```
+
+   Los costos por canal del 03 son supuestos ilustrativos: hay que reemplazarlos con cotizaciones reales.
+
 ## Entrega al backend
 `ml/artefactos.py` guarda cada modelo como `<nombre>.joblib` + `<nombre>.json` (versión de
 scikit-learn y columnas de entrada, en orden). Para publicarlo, copia ambos archivos al backend (ruta pendiente).
