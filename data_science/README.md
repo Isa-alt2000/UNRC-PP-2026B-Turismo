@@ -31,7 +31,10 @@ cd data_science
    ```bash
    uv run python -m pipeline.inah.filtrar_michoacan   # crudos/inah/ -> procesados/inah_michoacan.csv
    uv run python -m pipeline.inah.visitas_mensuales   # -> procesados/visitas_mensuales.csv
+   uv run python -m pipeline.inah.afluencia_promedio  # -> procesados/afluencia_promedio.csv
    ```
+
+   `afluencia_promedio.csv` es la afluencia que usa la app: visitas promedio por recinto y mes desde 2022, con nivel baja, media o alta por terciles entre recintos. Se copia al backend con `python3 copiar_al_backend.py afluencia`. No confundir con `afluencia_mensual.csv`, que es la simulación del notebook 01.
 
 2. **Encuesta:**:
 Junta los dos formularios (`crudos/encuesta/encuesta_parte_a.csv` y `_parte_b.csv`), quita las respuestas sin consentimiento, las que fallaron el control de atención y las que dieron la misma calificación a los 6 recintos, y calcula las afinidades con los valores de los recintos (los de `docs/encuesta.md`, copiados en el script).

@@ -2,6 +2,7 @@ import logging
 
 from sqlmodel import Session
 
+from app.afluencia.tabla import ORDEN, TablaAfluencia
 from app.ml.modelo_interes import ModeloInteres
 from app.models import Recinto, RecintoValores
 from app.models.recintos import CODIGOS_GUSTOS
@@ -39,23 +40,31 @@ def etiquetas(recinto: Recinto) -> list[Etiqueta]:
     return [*familiar, ETIQUETA_TAMANO[recinto.tamano]]
 
 
-def a_recomendado(recinto: Recinto, probabilidad: float) -> RecintoRecomendado:
+def a_recomendado(
+    recinto: Recinto, probabilidad: float, afluencia: TablaAfluencia, mes: int
+) -> RecintoRecomendado:
     assert recinto.id is not None
+    clave = a_clave(recinto.id)
     return RecintoRecomendado(
-        id=a_clave(recinto.id),
+        id=clave,
         nombre=recinto.nombre,
         descripcion=recinto.descripcion,
         probabilidad=round(probabilidad, 4),
-        # pendiente, afluencia todavía no se calcula
-        afluencia="sin_datos",
+        afluencia=afluencia.nivel(clave, mes),
         etiquetas=etiquetas(recinto),
     )
 
 
 def recomendar(
-    session: Session, modelo: ModeloInteres, solicitud: SolicitudRecomendaciones
+    session: Session,
+    modelo: ModeloInteres,
+    afluencia: TablaAfluencia,
+    solicitud: SolicitudRecomendaciones,
 ) -> RespuestaRecomendaciones:
-    """Recintos que el modelo considera de interés, de mayor a menor probabilidad."""
+    """Recintos que el modelo considera de interés, primero los menos concurridos del mes.
+
+    Con la misma afluencia, de mayor a menor probabilidad.
+    """
     niveles = ", ".join(f"{codigo}={solicitud.gustos[codigo]}" for codigo in CODIGOS_GUSTOS)
     log.info(
         f"Gustos recibidos: {niveles} | mes={solicitud.mes} "
@@ -79,11 +88,20 @@ def recomendar(
     # listar_recintos los devuelve por clave, así que este orden también es por clave
     pares = list(zip(candidatos, probabilidades, strict=True))
 
-    afines = sorted(
-        (par for par in pares if par[1] >= modelo.umbral), key=lambda par: -par[1]
+    def orden(par: tuple[Recinto, float]) -> tuple[int, float]:
+        recinto, probabilidad = par
+        assert recinto.id is not None
+        return ORDEN[afluencia.nivel(a_clave(recinto.id), solicitud.mes)], -probabilidad
+
+    def recomendado(par: tuple[Recinto, float]) -> RecintoRecomendado:
+        return a_recomendado(*par, afluencia, solicitud.mes)
+
+    # Se ordena antes de recortar: entre muchos afines, entran primero los menos concurridos.
+    afines = sorted((par for par in pares if par[1] >= modelo.umbral), key=orden)
+    recomendados = [recomendado(par) for par in afines[:MAXIMO_RECINTOS]]
+    resumen = (
+        ", ".join(f"{r.id} {r.probabilidad:.3f} {r.afluencia}" for r in recomendados) or "ninguno"
     )
-    recomendados = [a_recomendado(r, p) for r, p in afines[:MAXIMO_RECINTOS]]
-    resumen = ", ".join(f"{r.id} {r.probabilidad:.3f}" for r in recomendados) or "ninguno"
     log.info(
         f"Afinidades: {len(afines)} de {len(candidatos)} recintos superan el umbral "
         f"{modelo.umbral}: {resumen}"
@@ -91,12 +109,12 @@ def recomendar(
 
     extra: list[RecintoRecomendado] = []
     if len(recomendados) <= POCOS_AFINES:
-        # Pocos o ningún afín: se suman sugerencias que no estén ya en la lista.
-        # Cuando exista la afluencia, serán las de menor afluencia del mes:
-        # restantes = sorted(restantes, key=lambda par: orden_afluencia(par[0], solicitud.mes))
+        # Pocos o ningún afín: se suman los menos concurridos del mes que no estén ya en la lista.
         ya_incluidos = {r.id for r in recomendados}
-        restantes = [(r, p) for r, p in pares if a_clave(r.id) not in ya_incluidos]
-        extra = [a_recomendado(r, p) for r, p in restantes[:RECINTOS_EXTRA]]
+        restantes = sorted(
+            ((r, p) for r, p in pares if a_clave(r.id) not in ya_incluidos), key=orden
+        )
+        extra = [recomendado(par) for par in restantes[:RECINTOS_EXTRA]]
         log.info(f"Sugerencias por afluencia: {', '.join(r.id for r in extra) or 'ninguna'}")
 
     return RespuestaRecomendaciones(recintos=recomendados, recintos_por_afluencia=extra)

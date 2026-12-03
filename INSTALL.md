@@ -67,6 +67,15 @@ cd ..
 python3 copiar_al_backend.py modelos
 ```
 
+Afluencia por recinto y mes (promedio de visitas del INAH). Ya viene en `backend/artifacts/`; solo hace falta regenerarla si cambian los datos del INAH:
+
+```bash
+cd data_science
+uv run python -m pipeline.inah.afluencia_promedio
+cd ..
+python3 copiar_al_backend.py afluencia
+```
+
 ## 5. Servidores
 Levantar el back y el front
 Back :8000
