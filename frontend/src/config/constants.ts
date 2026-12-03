@@ -27,3 +27,6 @@ export const MESES = [
   'Noviembre',
   'Diciembre',
 ]
+
+/** Cuenta de TikTok del proyecto, enlazada desde el footer. */
+export const TIKTOK_URL = 'https://www.tiktok.com/@michoacanestadohistorias'

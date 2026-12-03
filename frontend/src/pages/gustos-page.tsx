@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
+import { ConsentimientoBanner } from '@/components/consentimiento'
 import { GustosForm, GustosSkeleton, useGustos, usePuntosPartida } from '@/components/gustos'
 import { Screen } from '@/components/layouts'
 import { armarSolicitud, recomendacionesQuery } from '@/components/recomendaciones'
@@ -55,6 +56,9 @@ export function GustosPage() {
   }
 
   return (
-    <GustosForm gustos={gustos.data} puntosPartida={puntosPartida.data} onEnviar={verLugares} />
+    <>
+      <GustosForm gustos={gustos.data} puntosPartida={puntosPartida.data} onEnviar={verLugares} />
+      <ConsentimientoBanner />
+    </>
   )
 }

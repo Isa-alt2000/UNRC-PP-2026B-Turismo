@@ -66,7 +66,7 @@ export function GustosForm({ gustos, puntosPartida, onEnviar }: GustosFormProps)
               <Select
                 label="¿En qué mes viajas?"
                 placeholder="Elige un mes"
-                help="Pedimos el mes porque los datos de visitas son mensuales."
+                help="Te mostramos primero los lugares menos concurridos en ese mes."
                 options={OPCIONES_MES}
                 value={preferencias.mes}
                 onChange={setMes}

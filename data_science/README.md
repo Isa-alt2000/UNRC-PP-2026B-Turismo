@@ -31,7 +31,10 @@ cd data_science
    ```bash
    uv run python -m pipeline.inah.filtrar_michoacan   # crudos/inah/ -> procesados/inah_michoacan.csv
    uv run python -m pipeline.inah.visitas_mensuales   # -> procesados/visitas_mensuales.csv
+   uv run python -m pipeline.inah.afluencia_promedio  # -> procesados/afluencia_promedio.csv
    ```
+
+   `afluencia_promedio.csv` es la afluencia que usa la app: visitas promedio por recinto y mes desde 2022, con nivel baja, media o alta por terciles entre recintos. Se copia al backend con `python3 copiar_al_backend.py afluencia`. No confundir con `afluencia_mensual.csv`, que es la simulación del notebook 01.
 
 2. **Encuesta:**:
 Junta los dos formularios (`crudos/encuesta/encuesta_parte_a.csv` y `_parte_b.csv`), quita las respuestas sin consentimiento, las que fallaron el control de atención y las que dieron la misma calificación a los 6 recintos, y calcula las afinidades con los valores de los recintos (los de `docs/encuesta.md`, copiados en el script).
@@ -55,6 +58,23 @@ Requiere descargar el DENUE de Michoacán a `datos/crudos/inegi/` (no está en g
    ```bash
    uv run python -m pipeline.denue.hoteles   # crudos/inegi/ -> procesados/hoteles.csv
    ```
+
+5. **Notebooks** (`notebooks/`), en orden, porque cada uno usa la salida del anterior:
+
+   | Notebook | Materia | Salida en `datos/procesados/` |
+   |---|---|---|
+   | `01_saturacion_montecarlo` | Modelos estocásticos: riesgo de saturación por recinto y mes con Monte Carlo | `afluencia_mensual.csv` |
+   | `02_segmentacion_visitantes` | Minería de datos y Mercadotecnia: perfiles de visitante con k-medias y sus destinos | `perfiles_visitante.csv`, `perfiles_destinos.csv` |
+   | `03_presupuesto_campana` | Investigación de Operaciones y Mercadotecnia: reparto del presupuesto con programación lineal (PuLP) | — |
+
+   El 02 necesita el modelo de interés en `ml/artifacts/` (paso 3). Para abrirlos: `uv run python -m jupyter lab`, o ejecutarlos sin abrirlos:
+
+   ```bash
+   cd notebooks
+   uv run python -m nbconvert --to notebook --execute --inplace 01_saturacion_montecarlo.ipynb
+   ```
+
+   Los costos por canal del 03 son supuestos ilustrativos: hay que reemplazarlos con cotizaciones reales.
 
 ## Entrega al backend
 `ml/artefactos.py` guarda cada modelo como `<nombre>.joblib` + `<nombre>.json` (versión de

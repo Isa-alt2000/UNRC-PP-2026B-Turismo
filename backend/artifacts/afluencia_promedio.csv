@@ -1,0 +1,133 @@
+recinto_id,mes,nombre,visitas_promedio,anio_inicio,anio_fin,nivel
+R0002,1,Zona Arqueológica de Tzintzuntzan con museo de sitio,5902,2022,2026,alta
+R0002,2,Zona Arqueológica de Tzintzuntzan con museo de sitio,4743,2022,2026,alta
+R0002,3,Zona Arqueológica de Tzintzuntzan con museo de sitio,5511,2022,2026,alta
+R0002,4,Zona Arqueológica de Tzintzuntzan con museo de sitio,6283,2022,2026,alta
+R0002,5,Zona Arqueológica de Tzintzuntzan con museo de sitio,3920,2022,2026,alta
+R0002,6,Zona Arqueológica de Tzintzuntzan con museo de sitio,4306,2022,2026,alta
+R0002,7,Zona Arqueológica de Tzintzuntzan con museo de sitio,7009,2022,2026,alta
+R0002,8,Zona Arqueológica de Tzintzuntzan con museo de sitio,8470,2022,2026,alta
+R0002,9,Zona Arqueológica de Tzintzuntzan con museo de sitio,4564,2022,2026,alta
+R0002,10,Zona Arqueológica de Tzintzuntzan con museo de sitio,5617,2022,2025,alta
+R0002,11,Zona Arqueológica de Tzintzuntzan con museo de sitio,14272,2022,2025,alta
+R0002,12,Zona Arqueológica de Tzintzuntzan con museo de sitio,7704,2022,2025,alta
+R0004,1,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",1049,2022,2026,media
+R0004,2,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",962,2022,2026,media
+R0004,3,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",1478,2022,2026,alta
+R0004,4,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",1232,2022,2026,alta
+R0004,5,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",1030,2022,2026,media
+R0004,6,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",1043,2022,2026,media
+R0004,7,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",1153,2022,2026,media
+R0004,8,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",1228,2022,2026,alta
+R0004,9,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",1007,2022,2026,media
+R0004,10,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",988,2022,2025,media
+R0004,11,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",1197,2022,2025,alta
+R0004,12,"Museo Regional Michoacano ""Dr. Nicolás León Calderón""",822,2022,2025,media
+R0007,1,Zona Arqueológica de Tingambato,2313,2022,2026,alta
+R0007,2,Zona Arqueológica de Tingambato,1902,2022,2026,alta
+R0007,3,Zona Arqueológica de Tingambato,2977,2022,2026,alta
+R0007,4,Zona Arqueológica de Tingambato,2397,2022,2026,alta
+R0007,5,Zona Arqueológica de Tingambato,956,2022,2026,media
+R0007,6,Zona Arqueológica de Tingambato,1231,2022,2026,alta
+R0007,7,Zona Arqueológica de Tingambato,1506,2022,2026,alta
+R0007,8,Zona Arqueológica de Tingambato,1300,2022,2026,alta
+R0007,9,Zona Arqueológica de Tingambato,1096,2022,2026,media
+R0007,10,Zona Arqueológica de Tingambato,1351,2022,2025,alta
+R0007,11,Zona Arqueológica de Tingambato,1364,2022,2025,alta
+R0007,12,Zona Arqueológica de Tingambato,1470,2022,2025,alta
+R0010,1,Museo de Artes y Oficios de Pátzcuaro,879,2022,2026,media
+R0010,2,Museo de Artes y Oficios de Pátzcuaro,1047,2022,2026,media
+R0010,3,Museo de Artes y Oficios de Pátzcuaro,1432,2022,2026,alta
+R0010,4,Museo de Artes y Oficios de Pátzcuaro,1094,2022,2026,media
+R0010,5,Museo de Artes y Oficios de Pátzcuaro,859,2022,2026,media
+R0010,6,Museo de Artes y Oficios de Pátzcuaro,987,2022,2026,media
+R0010,7,Museo de Artes y Oficios de Pátzcuaro,1274,2022,2026,alta
+R0010,8,Museo de Artes y Oficios de Pátzcuaro,1103,2022,2026,media
+R0010,9,Museo de Artes y Oficios de Pátzcuaro,764,2022,2026,media
+R0010,10,Museo de Artes y Oficios de Pátzcuaro,1500,2022,2025,alta
+R0010,11,Museo de Artes y Oficios de Pátzcuaro,1666,2022,2025,alta
+R0010,12,Museo de Artes y Oficios de Pátzcuaro,1063,2022,2025,media
+R0011,1,Museo de la Estampa Ex Convento de Santa María Magdalena,1631,2022,2026,alta
+R0011,2,Museo de la Estampa Ex Convento de Santa María Magdalena,1169,2022,2026,media
+R0011,3,Museo de la Estampa Ex Convento de Santa María Magdalena,1398,2022,2026,alta
+R0011,4,Museo de la Estampa Ex Convento de Santa María Magdalena,2260,2022,2026,alta
+R0011,5,Museo de la Estampa Ex Convento de Santa María Magdalena,1369,2022,2026,alta
+R0011,6,Museo de la Estampa Ex Convento de Santa María Magdalena,1542,2022,2026,alta
+R0011,7,Museo de la Estampa Ex Convento de Santa María Magdalena,1990,2022,2026,alta
+R0011,8,Museo de la Estampa Ex Convento de Santa María Magdalena,2166,2022,2026,alta
+R0011,9,Museo de la Estampa Ex Convento de Santa María Magdalena,1332,2022,2026,alta
+R0011,10,Museo de la Estampa Ex Convento de Santa María Magdalena,1909,2022,2025,alta
+R0011,11,Museo de la Estampa Ex Convento de Santa María Magdalena,2088,2022,2025,alta
+R0011,12,Museo de la Estampa Ex Convento de Santa María Magdalena,1522,2022,2025,alta
+R0013,1,Museo Casa de Morelos,880,2022,2026,media
+R0013,2,Museo Casa de Morelos,654,2022,2026,baja
+R0013,3,Museo Casa de Morelos,687,2022,2026,baja
+R0013,4,Museo Casa de Morelos,967,2022,2026,media
+R0013,5,Museo Casa de Morelos,570,2022,2026,baja
+R0013,6,Museo Casa de Morelos,652,2022,2026,baja
+R0013,7,Museo Casa de Morelos,917,2022,2026,media
+R0013,8,Museo Casa de Morelos,895,2022,2026,media
+R0013,9,Museo Casa de Morelos,1792,2022,2026,alta
+R0013,10,Museo Casa de Morelos,1565,2022,2025,alta
+R0013,11,Museo Casa de Morelos,886,2022,2025,media
+R0013,12,Museo Casa de Morelos,770,2022,2025,media
+R0014,1,Templo de Tupátaro,678,2022,2026,baja
+R0014,2,Templo de Tupátaro,701,2022,2026,baja
+R0014,3,Templo de Tupátaro,791,2022,2026,media
+R0014,4,Templo de Tupátaro,1148,2022,2026,media
+R0014,5,Templo de Tupátaro,758,2022,2026,media
+R0014,6,Templo de Tupátaro,760,2022,2026,media
+R0014,7,Templo de Tupátaro,956,2022,2026,media
+R0014,8,Templo de Tupátaro,773,2022,2026,media
+R0014,9,Templo de Tupátaro,615,2022,2026,baja
+R0014,10,Templo de Tupátaro,916,2022,2025,media
+R0014,11,Templo de Tupátaro,1564,2022,2025,alta
+R0014,12,Templo de Tupátaro,857,2022,2025,media
+R0015,1,Zona Arqueológica de Ihuatzio,507,2022,2026,baja
+R0015,2,Zona Arqueológica de Ihuatzio,514,2022,2026,baja
+R0015,3,Zona Arqueológica de Ihuatzio,884,2022,2026,media
+R0015,4,Zona Arqueológica de Ihuatzio,833,2022,2026,media
+R0015,5,Zona Arqueológica de Ihuatzio,345,2022,2026,baja
+R0015,6,Zona Arqueológica de Ihuatzio,390,2022,2026,baja
+R0015,7,Zona Arqueológica de Ihuatzio,655,2022,2026,baja
+R0015,8,Zona Arqueológica de Ihuatzio,546,2022,2026,baja
+R0015,9,Zona Arqueológica de Ihuatzio,440,2022,2026,baja
+R0015,10,Zona Arqueológica de Ihuatzio,586,2022,2025,baja
+R0015,11,Zona Arqueológica de Ihuatzio,811,2022,2025,media
+R0015,12,Zona Arqueológica de Ihuatzio,654,2022,2025,baja
+R0016,1,Zona Arqueológica de San Felipe los Alzati,1051,2022,2026,media
+R0016,2,Zona Arqueológica de San Felipe los Alzati,776,2022,2026,media
+R0016,3,Zona Arqueológica de San Felipe los Alzati,944,2022,2026,media
+R0016,4,Zona Arqueológica de San Felipe los Alzati,931,2022,2026,media
+R0016,5,Zona Arqueológica de San Felipe los Alzati,472,2022,2026,baja
+R0016,6,Zona Arqueológica de San Felipe los Alzati,530,2022,2026,baja
+R0016,7,Zona Arqueológica de San Felipe los Alzati,737,2022,2026,baja
+R0016,8,Zona Arqueológica de San Felipe los Alzati,919,2022,2026,media
+R0016,9,Zona Arqueológica de San Felipe los Alzati,717,2022,2026,baja
+R0016,10,Zona Arqueológica de San Felipe los Alzati,773,2022,2025,media
+R0016,11,Zona Arqueológica de San Felipe los Alzati,764,2022,2025,media
+R0016,12,Zona Arqueológica de San Felipe los Alzati,794,2022,2025,media
+R0017,1,Zona Arqueológica de Huandacareo,156,2022,2026,baja
+R0017,2,Zona Arqueológica de Huandacareo,115,2022,2026,baja
+R0017,3,Zona Arqueológica de Huandacareo,199,2022,2026,baja
+R0017,4,Zona Arqueológica de Huandacareo,443,2022,2026,baja
+R0017,5,Zona Arqueológica de Huandacareo,167,2022,2026,baja
+R0017,6,Zona Arqueológica de Huandacareo,142,2022,2026,baja
+R0017,7,Zona Arqueológica de Huandacareo,202,2022,2026,baja
+R0017,8,Zona Arqueológica de Huandacareo,182,2022,2026,baja
+R0017,9,Zona Arqueológica de Huandacareo,163,2022,2026,baja
+R0017,10,Zona Arqueológica de Huandacareo,186,2022,2025,baja
+R0017,11,Zona Arqueológica de Huandacareo,136,2022,2025,baja
+R0017,12,Zona Arqueológica de Huandacareo,168,2022,2025,baja
+R0018,1,Zona Arqueológica de Tres Cerritos,90,2022,2026,baja
+R0018,2,Zona Arqueológica de Tres Cerritos,87,2022,2026,baja
+R0018,3,Zona Arqueológica de Tres Cerritos,131,2022,2026,baja
+R0018,4,Zona Arqueológica de Tres Cerritos,110,2022,2026,baja
+R0018,5,Zona Arqueológica de Tres Cerritos,157,2022,2026,baja
+R0018,6,Zona Arqueológica de Tres Cerritos,110,2022,2026,baja
+R0018,7,Zona Arqueológica de Tres Cerritos,141,2022,2026,baja
+R0018,8,Zona Arqueológica de Tres Cerritos,145,2022,2026,baja
+R0018,9,Zona Arqueológica de Tres Cerritos,130,2022,2026,baja
+R0018,10,Zona Arqueológica de Tres Cerritos,156,2022,2025,baja
+R0018,11,Zona Arqueológica de Tres Cerritos,292,2022,2025,baja
+R0018,12,Zona Arqueológica de Tres Cerritos,198,2022,2025,baja

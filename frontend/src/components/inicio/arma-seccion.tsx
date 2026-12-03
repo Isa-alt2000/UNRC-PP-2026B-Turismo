@@ -6,6 +6,7 @@ import { useRevelarUnaVez } from '@/hooks/use-revelar-una-vez'
 import { cn } from '@/lib/utils'
 import { RastroHuellas } from './arma-art'
 import { ComparacionCard } from './comparacion-card'
+import { useComparacion } from './use-comparacion'
 
 const PASOS = [
   {
@@ -33,6 +34,8 @@ interface ArmaSeccionProps {
 
 export function ArmaSeccion({ ref, tituloRef, onEmpezar }: ArmaSeccionProps) {
   const [copiaRef, copiaClase] = useRevelarUnaVez<HTMLDivElement>('arma-copia', 'izquierda')
+  // Si falla, la tarjeta se queda con su marcador: la portada no depende de este dato.
+  const { data: comparacion } = useComparacion()
 
   return (
     <section className="arma" ref={ref} aria-labelledby="arma-title">
@@ -67,7 +70,7 @@ export function ArmaSeccion({ ref, tituloRef, onEmpezar }: ArmaSeccionProps) {
             <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
           </Button>
         </div>
-        <ComparacionCard />
+        <ComparacionCard datos={comparacion} />
       </div>
       <div className="arma-espacio arma-espacio-inf" />
       <Footer />

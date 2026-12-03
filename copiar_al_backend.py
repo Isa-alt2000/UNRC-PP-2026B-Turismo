@@ -35,6 +35,13 @@ GRUPOS = {
             "minutos.json": "cd data_science && uv run python -m ml.arbol_regresion",
         },
     ),
+    "afluencia": Grupo(
+        origen=RAIZ / "data_science" / "datos" / "procesados",
+        destino=RAIZ / "backend" / "artifacts",
+        archivos={
+            "afluencia_promedio.csv": "cd data_science && uv run python -m pipeline.inah.afluencia_promedio",
+        },
+    ),
 }
 
 
@@ -56,9 +63,9 @@ def copiar(nombre: str, grupo: Grupo) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        prog="python3 copiar_al_backend.py", description="Copia al backend los CSV de datos iniciales y los modelos entrenados."
+        prog="python3 copiar_al_backend.py", description="Copia al backend los CSV de datos iniciales, los modelos entrenados y la afluencia."
     )
-    parser.add_argument("grupos", nargs="*", choices=list(GRUPOS), help="Qué copiar; sin nada, ambos")
+    parser.add_argument("grupos", nargs="*", choices=list(GRUPOS), help="Qué copiar; sin nada, todo")
     pedidos = parser.parse_args().grupos or list(GRUPOS)
 
     # Se revisan todos antes de copiar: o se copia todo lo pedido, o nada.
