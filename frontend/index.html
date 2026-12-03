@@ -8,6 +8,12 @@
       content="Rutas por Michoacán según tus gustos, empezando por los lugares menos concurridos."
     />
     <title>Michoacán. Un estado, mil historias.</title>
+    <!-- Orden de las capas de Tailwind, antes de cualquier hoja de estilos. En producción el CSS
+         se parte en varios archivos y, si uno con @layer components carga primero, esa capa
+         quedaría por debajo de base y el reset de Tailwind pisaría los estilos de los componentes. -->
+    <style>
+      @layer properties, theme, base, components, utilities;
+    </style>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
